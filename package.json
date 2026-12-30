@@ -1,0 +1,17 @@
+{
+  "name": "mcs-next-sanity",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,studio -c blue,magenta \"npm:dev:web\" \"npm:dev:studio\"",
+    "dev:web": "npm run dev -w web",
+    "dev:studio": "npm run dev -w studio",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

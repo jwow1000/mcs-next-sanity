@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build output
+.next/
+dist/
+.sanity/
+
+# env files
+.env*
+!.env.example
+
+# logs
+*.log
+
+# misc
+.DS_Store
+*.pem
+*.tsbuildinfo
