@@ -3,8 +3,19 @@ import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 import AccretingMahim from "@/components/stories/accreting-mahim";
 import BridgesThatDisconnect from "@/components/stories/bridges-that-disconnect";
+import Cassettes from "@/components/stories/cassettes";
+import ChapteredEssay from "@/components/stories/chaptered-essay";
+import Compensation from "@/components/stories/compensation";
 import GanpatPatilLifeCycle from "@/components/stories/ganpat-patil-life-cycle";
+import IllustratedEssay from "@/components/stories/illustrated-essay";
+import Marketplace from "@/components/stories/marketplace";
+import NaturesClock from "@/components/stories/natures-clock";
 import NavigatingSeascapes from "@/components/stories/navigating-seascapes";
+import PhotoEssay from "@/components/stories/photo-essay";
+import PhotoWall from "@/components/stories/photo-wall";
+import SeasonMap from "@/components/stories/season-map";
+import VideoEssay from "@/components/stories/video-essay";
+import VideoWithText from "@/components/stories/video-with-text";
 import WalkInTheForest from "@/components/stories/walk-in-the-forest";
 import WorliNewspaperArchive from "@/components/stories/worli-newspaper-archive";
 import { sanityFetch } from "@/sanity/fetch";
@@ -18,6 +29,17 @@ const storyComponents: Record<string, ComponentType<{ story: Story }>> = {
   accretingMahim: AccretingMahim,
   navigatingSeascapes: NavigatingSeascapes,
   bridgesThatDisconnect: BridgesThatDisconnect,
+  compensationGame: Compensation,
+  naturesClock: NaturesClock,
+  videoEssay: VideoEssay,
+  photoEssay: PhotoEssay,
+  marketplace: Marketplace,
+  cassettes: Cassettes,
+  illustratedEssay: IllustratedEssay,
+  chapteredEssay: ChapteredEssay,
+  videoWithText: VideoWithText,
+  photoWall: PhotoWall,
+  seasonMap: SeasonMap,
 };
 
 // Unknown addresses wait for the lookup, so they get a real 404 status.

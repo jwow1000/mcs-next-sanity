@@ -1,5 +1,5 @@
-import {defineArrayMember, defineField, defineType} from 'sanity'
-import {placeholderField} from './placeholderField'
+import {defineArrayMember, defineField, defineType, type ValidationContext} from 'sanity'
+import {ForestPieceInput} from './forestPieceInput'
 
 const altField = defineField({
   name: 'alt',
@@ -8,18 +8,18 @@ const altField = defineField({
   description: 'Describes the image for screen readers',
 })
 
-/** Selected in a story's Content field. The pieces themselves are forestPiece documents. */
-export const walkInTheForest = defineType({
-  name: 'walkInTheForest',
-  title: 'A Walk in the Forest',
-  type: 'object',
-  fields: [placeholderField],
-  preview: {prepare: () => ({title: 'A Walk in the Forest'})},
-})
+type Piece = {_key: string; slug?: {current?: string}}
 
-export const forestPiece = defineType({
+/** All pieces of the forest that the validated field is in. */
+function piecesAround({document, path}: ValidationContext) {
+  const contentKey = (path?.[1] as {_key?: string} | undefined)?._key
+  const content = document?.content as {_key: string; pieces?: Piece[]}[] | undefined
+  return content?.find(({_key}) => _key === contentKey)?.pieces ?? []
+}
+
+const forestPiece = defineArrayMember({
   name: 'forestPiece',
-  type: 'document',
+  type: 'object',
   fields: [
     defineField({
       name: 'name',
@@ -30,8 +30,15 @@ export const forestPiece = defineType({
     defineField({
       name: 'slug',
       type: 'slug',
-      options: {source: 'name'},
-      validation: (rule) => rule.required(),
+      description: 'The last part of the address of its page',
+      options: {source: (_, {parent}) => (parent as {name?: string}).name ?? ''},
+      validation: (rule) =>
+        rule.required().custom((slug, context) => {
+          const same = piecesAround(context).filter(
+            (piece) => piece.slug?.current === slug?.current,
+          )
+          return same.length > 1 ? 'Another piece already has this slug' : true
+        }),
     }),
     defineField({
       name: 'quote',
@@ -80,9 +87,16 @@ export const forestPiece = defineType({
           fields: [
             defineField({
               name: 'piece',
-              type: 'reference',
-              to: [{type: 'forestPiece'}],
-              validation: (rule) => rule.required(),
+              type: 'string',
+              components: {input: ForestPieceInput},
+              validation: (rule) =>
+                rule
+                  .required()
+                  .custom((slug, context) =>
+                    !slug || piecesAround(context).some((piece) => piece.slug?.current === slug)
+                      ? true
+                      : 'This piece is gone or has another slug now. Pick it again',
+                  ),
             }),
             defineField({
               name: 'strength',
@@ -91,13 +105,27 @@ export const forestPiece = defineType({
               initialValue: 'strong',
             }),
           ],
-          preview: {select: {title: 'piece.name', subtitle: 'strength', media: 'piece.cutout'}},
+          preview: {select: {title: 'piece', subtitle: 'strength'}},
         }),
       ],
     }),
   ],
-  orderings: [
-    {title: 'Chapter', name: 'chapterAsc', by: [{field: 'chapter', direction: 'asc'}]},
-  ],
   preview: {select: {title: 'name', subtitle: 'chapter', media: 'cutout'}},
+})
+
+/** Selected in a story's Content field. */
+export const walkInTheForest = defineType({
+  name: 'walkInTheForest',
+  title: 'A Walk in the Forest',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'pieces',
+      type: 'array',
+      description: 'Everything that can be found in the forest. Each piece has its own page',
+      of: [forestPiece],
+      validation: (rule) => rule.required().min(1),
+    }),
+  ],
+  preview: {prepare: () => ({title: 'A Walk in the Forest'})},
 })

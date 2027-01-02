@@ -11,7 +11,7 @@ import { sometype } from "./fonts";
 import ForestScene from "./forest-scene";
 
 export default async function WalkInTheForest({ story }: { story: Story }) {
-  const pieces = await sanityFetch<ForestCard[]>(FOREST_PIECES_QUERY);
+  const pieces = await sanityFetch<ForestCard[] | null>(FOREST_PIECES_QUERY);
 
   return (
     <main className="bg-black">
@@ -31,13 +31,15 @@ export default async function WalkInTheForest({ story }: { story: Story }) {
       >
         <ForestScene
           className={sometype.className}
-          pieces={pieces.map(({ _id, slug, quote, chapter, cutout }) => ({
-            id: _id,
-            slug,
-            quote,
-            chapter,
-            cutout: imageProps(cutout, 320),
-          }))}
+          pieces={(pieces ?? []).map(
+            ({ _key, slug, quote, chapter, cutout }) => ({
+              id: _key,
+              slug,
+              quote,
+              chapter,
+              cutout: imageProps(cutout, 320),
+            }),
+          )}
         />
       </StoryShell>
     </main>

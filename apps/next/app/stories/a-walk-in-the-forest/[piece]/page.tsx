@@ -19,7 +19,8 @@ export const ensureStatic = "navigation";
 export const instant = false;
 
 export async function generateStaticParams() {
-  const slugs = await sanityFetch<string[]>(FOREST_PIECE_SLUGS_QUERY);
+  const slugs =
+    (await sanityFetch<string[] | null>(FOREST_PIECE_SLUGS_QUERY)) ?? [];
   // Cache Components needs at least one entry, even before anything is published.
   return (slugs.length > 0 ? slugs : ["__placeholder__"]).map((piece) => ({
     piece,
@@ -79,7 +80,10 @@ export default async function ForestPiecePage({ params }: Props) {
             const image = imageProps(item, 1200);
             return (
               image && (
-                <li key={item._key} className="w-full md:max-w-[calc(50%-0.75rem)]">
+                <li
+                  key={item._key}
+                  className="w-full md:max-w-[calc(50%-0.75rem)]"
+                >
                   <Image
                     {...image}
                     alt={image.alt}

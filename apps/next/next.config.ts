@@ -56,6 +56,62 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/worli-mahim/future-of-fishers",
+        destination: "/stories/future-of-fishers",
+        permanent: true,
+      },
+      {
+        source: "/worli-mahim/koliwada-market",
+        destination: "/stories/koliwada-market",
+        permanent: true,
+      },
+      {
+        source: "/worli-mahim/compensation",
+        destination: "/stories/compensation",
+        permanent: true,
+      },
+      {
+        source: "/trombay-thane/natures-clock",
+        destination: "/stories/natures-clock",
+        permanent: true,
+      },
+      {
+        source: "/trombay-thane/icebox-mystery",
+        destination: "/stories/icebox-mystery",
+        permanent: true,
+      },
+      {
+        source: "/trombay-thane/muddy-futures",
+        destination: "/stories/muddy-futures",
+        permanent: true,
+      },
+      {
+        source: "/trombay-thane/daily-dance-fish-market",
+        destination: "/stories/daily-dance-fish-market",
+        permanent: true,
+      },
+      {
+        source: "/trombay-thane/marketplace",
+        destination: "/stories/marketplace",
+        permanent: true,
+      },
+      {
+        source: "/trombay-thane/rhythms-of-the-:name(fish|sea)",
+        destination: "/stories/rhythms-of-the-:name",
+        permanent: true,
+      },
+      {
+        source: "/video-essays/bharpi-compensation",
+        destination: "/stories/bharpai-compensation",
+        permanent: true,
+      },
+      {
+        // Photo essays keep the last part of their old address.
+        source: "/trombay-photo-essays/:slug",
+        destination: "/stories/:slug",
+        permanent: true,
+      },
+      {
         // Old article addresses were numbered by import order, which can't be matched up.
         source: "/newspaper-archive-articles/:article",
         destination: "/stories/worli-newspaper-archive",

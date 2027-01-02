@@ -16,8 +16,9 @@ export default async function GanpatPatilLifeCycle({
 }: {
   story: Story;
 }) {
-  const structures = await sanityFetch<LifeCycleStructure[]>(
+  const structures = await sanityFetch<LifeCycleStructure[] | null>(
     LIFE_CYCLE_STRUCTURES_QUERY,
+    { slug: story.slug },
   );
 
   return (
@@ -38,7 +39,7 @@ export default async function GanpatPatilLifeCycle({
       >
         <Graph
           className={kulim.className}
-          structures={structures.map(toStructure)}
+          structures={(structures ?? []).map(toStructure)}
         />
       </StoryShell>
     </main>
@@ -53,7 +54,7 @@ function toContent(image: SanityImage | null): Content[] {
 function toStructure(structure: LifeCycleStructure): Structure {
   const blueprint = imageProps(structure.blueprintImage, 240);
   return {
-    id: structure._id,
+    id: structure._key,
     name: structure.name,
     content: toContent(structure.displayImage),
     blueprint: blueprint && {

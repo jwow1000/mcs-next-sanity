@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import useScroll from "./use-scroll";
+import useScroll from "../use-scroll";
 
 /** Holds two pictures on screen while scrolling fades the second in over the first. */
 export default function CrossFade({

@@ -9,6 +9,8 @@ export const IMAGE = `{
 export type SanityImage = {
   _key?: string;
   alt?: string | null;
+  /** The part to keep in view when cropping, from 0 to 1. */
+  hotspot?: { x: number; y: number } | null;
   asset: {
     _id: string;
     url: string;
@@ -29,4 +31,22 @@ export function imageProps(
     width,
     height: Math.round((width * dimensions.height) / dimensions.width),
   };
+}
+
+/** Like imageProps, with a blurred preview that comes with the page until the image has loaded. */
+export function blurredProps(
+  source: SanityImage | null | undefined,
+  width: number,
+  objectFit: "contain" | "cover" = "contain",
+) {
+  const image = imageProps(source, width);
+  const lqip = source?.asset?.metadata.lqip;
+  return (
+    image && {
+      ...image,
+      ...(lqip && { placeholder: "blur" as const, blurDataURL: lqip }),
+      // As a style and not a class, because the preview copies its fit from here.
+      style: { objectFit },
+    }
+  );
 }

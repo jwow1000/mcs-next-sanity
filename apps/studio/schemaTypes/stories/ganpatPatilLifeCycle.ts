@@ -1,5 +1,4 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {placeholderField} from './placeholderField'
 
 /** The graph's rows. The same list, in display order, is in the Next app's life cycle graph. */
 const PHASES = [
@@ -43,18 +42,10 @@ const seasonField = defineField({
   validation: (rule) => rule.required(),
 })
 
-/** Selected in a story's Content field. The graph shows one structure at a time. */
-export const ganpatPatilLifeCycle = defineType({
-  name: 'ganpatPatilLifeCycle',
-  type: 'object',
-  fields: [placeholderField],
-  preview: {prepare: () => ({title: 'Ganpat Patil Life Cycle'})},
-})
-
-export const lifeCycleStructure = defineType({
+const lifeCycleStructure = defineArrayMember({
   name: 'lifeCycleStructure',
-  title: 'Life Cycle Structure',
-  type: 'document',
+  title: 'Structure',
+  type: 'object',
   fields: [
     defineField({
       name: 'name',
@@ -210,4 +201,20 @@ export const lifeCycleStructure = defineType({
     }),
   ],
   preview: {select: {title: 'name'}},
+})
+
+/** Selected in a story's Content field. The graph shows one structure at a time. */
+export const ganpatPatilLifeCycle = defineType({
+  name: 'ganpatPatilLifeCycle',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'structures',
+      type: 'array',
+      description: 'Visitors can switch between them, once there is more than one',
+      of: [lifeCycleStructure],
+      validation: (rule) => rule.required().min(1),
+    }),
+  ],
+  preview: {prepare: () => ({title: 'Ganpat Patil Life Cycle'})},
 })

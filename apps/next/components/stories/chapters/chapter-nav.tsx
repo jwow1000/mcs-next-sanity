@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import useScroll from "./use-scroll";
+import useScroll from "../use-scroll";
 
 /** Dots at the side of the page, with a marker that moves between them while scrolling. */
 export default function ChapterNav({

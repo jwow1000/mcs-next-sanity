@@ -1,9 +1,20 @@
 import type {SchemaTypeDefinition} from 'sanity'
 import {accretingMahim} from './accretingMahim'
 import {bridgesThatDisconnect} from './bridgesThatDisconnect'
-import {ganpatPatilLifeCycle, lifeCycleStructure} from './ganpatPatilLifeCycle'
+import {cassettes} from './cassettes'
+import {chapteredEssay} from './chapteredEssay'
+import {compensationGame} from './compensationGame'
+import {ganpatPatilLifeCycle} from './ganpatPatilLifeCycle'
+import {illustratedEssay} from './illustratedEssay'
+import {marketplace} from './marketplace'
+import {naturesClock} from './naturesClock'
 import {navigatingSeascapes} from './navigatingSeascapes'
-import {forestPiece, walkInTheForest} from './walkInTheForest'
+import {photoEssay} from './photoEssay'
+import {photoWall} from './photoWall'
+import {seasonMap} from './seasonMap'
+import {videoEssay} from './videoEssay'
+import {videoWithText} from './videoWithText'
+import {walkInTheForest} from './walkInTheForest'
 import {worliNewspaperArchive} from './worliNewspaperArchive'
 
 /**
@@ -17,7 +28,15 @@ export const storyContentTypes: SchemaTypeDefinition[] = [
   accretingMahim,
   navigatingSeascapes,
   bridgesThatDisconnect,
+  compensationGame,
+  naturesClock,
+  videoEssay,
+  photoEssay,
+  marketplace,
+  cassettes,
+  illustratedEssay,
+  chapteredEssay,
+  videoWithText,
+  photoWall,
+  seasonMap,
 ]
-
-/** Extra document types that belong to a single story. */
-export const storyDocumentTypes: SchemaTypeDefinition[] = [forestPiece, lifeCycleStructure]

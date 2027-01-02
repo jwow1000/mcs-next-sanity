@@ -20,6 +20,8 @@ const TRANSITION =
 const ShellContext = createContext<{
   id: string;
   title: string;
+  /** False while the intro covers the story. */
+  isShown: boolean;
   /** Missing when the story has no intro to move to. */
   show?: (view: View) => void;
 } | null>(null);
@@ -39,7 +41,7 @@ export default function StoryShell(props: Props) {
 
   const { id, title, children } = props;
   return (
-    <ShellContext value={{ id, title }}>
+    <ShellContext value={{ id, title, isShown: true }}>
       <div className="story-shell" data-view="story">
         <div id={id} className="story-body">
           {children}
@@ -86,7 +88,7 @@ function CoveredStory({ id, title, intro, children }: Props) {
   }
 
   return (
-    <ShellContext value={{ id, title, show }}>
+    <ShellContext value={{ id, title, isShown: view === "story", show }}>
       <div className="story-shell" data-view={view ?? "auto"}>
         <div
           ref={introRef}
@@ -111,6 +113,11 @@ function CoveredStory({ id, title, intro, children }: Props) {
       </div>
     </ShellContext>
   );
+}
+
+/** Whether the story can be seen, for things that should wait behind the intro. */
+export function useStoryShown() {
+  return useContext(ShellContext)?.isShown ?? true;
 }
 
 /**

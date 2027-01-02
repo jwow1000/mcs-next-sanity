@@ -1,0 +1,5 @@
+# For the Netlify project whose package directory is apps/next.
+# Paths are relative to the root of the repository, where the packages are installed.
+[build]
+command = "npm run build -w web"
+publish = "apps/next/.next"

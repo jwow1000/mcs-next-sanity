@@ -23,13 +23,14 @@ export default function IntroScreen({
       className={`${epilogue.className} flex h-full flex-col overflow-y-auto overscroll-contain bg-white text-brand sm:flex-row`}
     >
       <div className="h-[40svh] shrink-0 bg-brand/85 sm:h-full sm:w-1/2 lg:w-3/5">
+        {/* Black and white, with the brown showing through the dark parts. */}
         {image && (
           <Image
             {...image}
             alt={image.alt}
             preload
             sizes="(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw"
-            className="size-full object-contain"
+            className="size-full object-contain mix-blend-screen grayscale"
           />
         )}
       </div>
