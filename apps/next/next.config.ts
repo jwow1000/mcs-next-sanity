@@ -101,6 +101,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/video-essays/dolphins-remember",
+        destination: "/stories/dolphins-remember",
+        permanent: true,
+      },
+      {
         source: "/video-essays/bharpi-compensation",
         destination: "/stories/bharpai-compensation",
         permanent: true,
