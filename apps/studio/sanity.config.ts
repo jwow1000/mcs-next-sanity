@@ -12,6 +12,11 @@ export default defineConfig({
 
   plugins: [structureTool(), visionTool()],
 
+  document: {
+    // One fixed document: the Studio won't create, duplicate or list others.
+    singletons: [{documentId: 'homepage', schemaType: 'homepage'}],
+  },
+
   schema: {
     types: schemaTypes,
   },

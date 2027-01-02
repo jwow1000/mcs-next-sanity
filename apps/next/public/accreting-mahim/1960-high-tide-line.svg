@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841.89 595.28"><defs>
+    <style>
+      .mapa-1, .mapa-2, .mapa-3, .mapa-4, .mapa-5 {
+        fill: none;
+      }
+
+      .mapa-6 {
+        fill: #603813;
+      }
+
+      .mapa-2 {
+        stroke: #588fa0;
+        stroke-dasharray: 2 4;
+        stroke-width: 2px;
+      }
+
+      .mapa-2, .mapa-3, .mapa-4 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .mapa-7 {
+        fill: #b7b7b7;
+        stroke: #1d1c1a;
+      }
+
+      .mapa-7, .mapa-3 {
+        stroke-width: .15px;
+      }
+
+      .mapa-7, .mapa-8, .mapa-9 {
+        stroke-miterlimit: 10;
+      }
+
+      .mapa-3, .mapa-9, .mapa-4 {
+        stroke: #fff;
+      }
+
+      .mapa-8 {
+        fill: #fff;
+        opacity: .08;
+        stroke: url(#Grid_.25_inch_Lines);
+      }
+
+      .mapa-8, .mapa-9 {
+        stroke-dasharray: 1 1;
+        stroke-width: .5px;
+      }
+
+      .mapa-9 {
+        fill: url(#Grid_.25_inch_Lines);
+      }
+
+      .mapa-9, .mapa-5 {
+        opacity: .75;
+      }
+
+      .mapa-4 {
+        stroke-width: .25px;
+      }
+
+      .mapa-5 {
+        stroke: #6d6d6d;
+        stroke-width: .1px;
+      }
+    </style>
+    <pattern id="Grid_.25_inch_Lines" data-name="Grid .25 inch Lines" x="0" y="0" width="7.49" height="7.49" patternUnits="userSpaceOnUse" viewBox="0 0 7.49 7.49">
+      <g>
+        <rect class="mapa-1" x="0" y="0" width="7.49" height="7.49" />
+        <line class="mapa-5" x1="0" y1="1.6" x2="7.49" y2="1.6" />
+        <path class="mapa-5" d="M0,3.73" />
+        <line class="mapa-5" x1="0" y1="3.16" x2="7.49" y2="3.16" />
+        <line class="mapa-5" x1="0" y1="4.76" x2="7.49" y2="4.76" />
+        <line class="mapa-5" x1="0" y1="6.15" x2="7.49" y2="6.15" />
+        <line class="mapa-5" x1="3.74" y1="0" x2="3.74" y2="4.76" />
+        <line class="mapa-5" x1="1.71" y1="0" x2="1.71" y2="4.76" />
+        <line class="mapa-5" x1="5.77" y1="0" x2="5.77" y2="4.76" />
+        <path class="mapa-5" d="M2.61,4.76" />
+        <path class="mapa-5" d="M2.61,0" />
+        <line class="mapa-5" x1="3.74" y1="4.76" x2="3.74" y2="7.49" />
+        <line class="mapa-5" x1="1.71" y1="4.76" x2="1.71" y2="7.49" />
+        <line class="mapa-5" x1="5.77" y1="4.76" x2="5.77" y2="7.49" />
+        <path class="mapa-5" d="M2.61,4.76" />
+      </g>
+    </pattern>
+  </defs>
+  <g id="high_tide_line">
+      <path class="mapa-2" d="M622.53,176.22c-2.41,9.73-17.88,9.7-27.84,10.8-94.87,10.5-191.41,5.72-284.77-14.11-16.89-3.59-33.9-7.69-51.17-7.29-21.96.5-43.55,9.43-54.1,29.76-15.44,29.75-1.23,62.64,10.65,90.85,12.72,30.22,27.92,59.46,38.07,90.71,16.5,50.81,21.27,110.47,4.88,161.96-7.16,22.51-20.65,43.64-40.52,56.42" />
+      <path class="mapa-2" d="M1.15,27.24c58.6-1.88,117.35,2.53,175.59,8.81,18.48,1.99,37.66,4.57,54.5,12.93,16.73,8.31,28.23,25.58,47.89,27.9,26.57,3.14,49.94-23.22,76.35-9.83,6.43,3.26,13.22,7.79,20.21,6.05,8.34-2.07,11.98-11.81,13.34-20.29,3.03-18.86-.85-33.48-2.51-52.51" />
+      <path class="mapa-2" d="M536.04-.4c9.72,11.44,11.18,28.3,6.72,42.64-4.46,14.34-14.07,26.52-24.59,37.22-10.53,10.71-22.18,20.31-32.09,31.6-3.38,3.85-6.66,8.12-7.49,13.18-.99,5.98,1.73,12.14,5.94,16.51,4.21,4.37,9.75,7.2,15.35,9.52,36.18,14.99,77.5,11.48,114.89,23.11" />
+    </g>
+    </svg>
